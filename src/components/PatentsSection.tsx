@@ -22,7 +22,7 @@ export const PatentsSection: React.FC<PatentsSectionProps> = ({ lang }) => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200 dark:border-slate-800 pb-2 mb-6 gap-3">
         <h2 className="flex items-center space-x-2.5 text-[22px] sm:text-[24px] font-normal text-slate-900 dark:text-slate-100 font-serif">
           <Award className="w-5 h-5 text-[#0077b5]" />
-          <span>{lang === 'zh' ? '专利申请 (Patents)' : 'Patent Applications'}</span>
+          <span>{lang === 'zh' ? '专利 (Patents)' : 'Patents'}</span>
         </h2>
 
         {/* Filter tags */}
@@ -69,6 +69,7 @@ export const PatentsSection: React.FC<PatentsSectionProps> = ({ lang }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {filteredPatents.map((patent) => {
           const isInvention = patent.category === 'invention';
+          const isGranted = Boolean(patent.grantDate);
           return (
             <div
               key={patent.id}
@@ -85,8 +86,8 @@ export const PatentsSection: React.FC<PatentsSectionProps> = ({ lang }) => {
                   >
                     {patent.type[lang]}
                   </span>
-                  <span className="flex items-center space-x-1 text-xs font-mono font-medium text-amber-600 dark:text-amber-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                  <span className={`flex items-center space-x-1 text-xs font-mono font-medium ${isGranted ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                    <span className={`w-1.5 h-1.5 rounded-full ${isGranted ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`} />
                     <span>{patent.status[lang]}</span>
                   </span>
                 </div>
@@ -110,6 +111,33 @@ export const PatentsSection: React.FC<PatentsSectionProps> = ({ lang }) => {
                       <span>{patent.filingDate}</span>
                     </div>
                   </div>
+
+                  {patent.patentNo && (
+                    <div>
+                      <strong className="font-medium text-slate-700 dark:text-slate-300">
+                        {lang === 'zh' ? '专利号：' : 'Patent No: '}
+                      </strong>
+                      <span>{patent.patentNo}</span>
+                    </div>
+                  )}
+
+                  {patent.grantPublicationNo && (
+                    <div>
+                      <strong className="font-medium text-slate-700 dark:text-slate-300">
+                        {lang === 'zh' ? '授权公告号：' : 'Grant Publication No: '}
+                      </strong>
+                      <span>{patent.grantPublicationNo}</span>
+                    </div>
+                  )}
+
+                  {patent.grantDate && (
+                    <div>
+                      <strong className="font-medium text-slate-700 dark:text-slate-300">
+                        {lang === 'zh' ? '授权公告日：' : 'Grant Publication Date: '}
+                      </strong>
+                      <span>{patent.grantDate}</span>
+                    </div>
+                  )}
 
                   {patent.applicant && (
                     <div>

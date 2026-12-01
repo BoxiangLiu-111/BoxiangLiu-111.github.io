@@ -45,6 +45,9 @@ export interface Patent {
   };
   appNo: string;
   filingDate: string;
+  patentNo?: string;
+  grantPublicationNo?: string;
+  grantDate?: string;
   status: {
     en: string;
     zh: string;
@@ -553,15 +556,18 @@ export const PROFILE_DATA = {
         en: 'A Photoacoustic Imaging-Based Corrosion Detection System for Subsea Pipeline Networks'
       },
       type: {
-        zh: '中国实用新型专利申请',
-        en: 'Chinese Utility Model Patent Application'
+        zh: '中国实用新型专利',
+        en: 'Chinese Utility Model Patent'
       },
       category: 'utility_model',
       appNo: '202522329784.9',
       filingDate: '2025.11.03',
+      patentNo: 'ZL 2025 2 2329784.9',
+      grantPublicationNo: 'CN 224906662 U',
+      grantDate: '2026.10.27',
       status: {
-        zh: '在审 · 已受理 (Under examination)',
-        en: 'Under Examination (Accepted)'
+        zh: '已授权',
+        en: 'Granted'
       },
       applicant: {
         zh: '湖南科技大学',

@@ -79,15 +79,16 @@ ENGINEERING & INDUSTRY PROJECTS
    Project & Algorithm Lead | China Undergraduate Computer Design Contest (Regional 2nd Prize)
    - Developed cloud-edge defect inspection pipeline on YOLO11 with Raspberry Pi 4B and cloud 3D rendering.
 
-PATENT APPLICATIONS
+PATENTS
 -----------------------------------------------------
 1. Chinese Invention Patent: Water Surface Distance Surveying Instrument for Marine Engineering Surveying and Mapping (海洋工程测绘用水上距离勘测仪)
    Application No. 202511822593.4 (Filed Dec 04, 2025)
    Inventors: S. Liang, B. Liu, C. Chen, S. Hu, Z. Zou | Status: Under examination (Accepted)
 
-2. Chinese Utility Model: A Photoacoustic Imaging-Based Corrosion Detection System for Subsea Pipeline Networks (一种基于光声成像的海底管网腐蚀检测系统)
-   Application No. 202522329784.9 (Filed Nov 03, 2025)
-   Inventors: S. Liang, B. Liu, C. Chen, X. Zhao, J. Wang | Status: Under examination (Accepted)
+2. Chinese Utility Model Patent: A Photoacoustic Imaging-Based Corrosion Detection System for Subsea Pipeline Networks (一种基于光声成像的海底管网腐蚀检测系统)
+   Patent No. ZL 2025 2 2329784.9 | Application No. 202522329784.9 (Filed Nov 03, 2025)
+   Grant Publication No. CN 224906662 U (Oct 27, 2026)
+   Inventors: S. Liang, B. Liu, C. Chen, X. Zhao, J. Wang | Status: Granted
 
 3. Chinese Utility Model: A Novel FPGA-Controlled Small Submarine Subsea Natural Gas Survey System (一种新型基于 FPGA 控制的小型潜水艇海底天然气勘测系统)
    Application No. 202522276148.4 (Filed Oct 27, 2025)
@@ -371,10 +372,10 @@ REFEREES
             </div>
           </div>
 
-          {/* Patent Applications */}
+          {/* Patents */}
           <div>
             <h2 className="text-sm font-bold tracking-wider uppercase text-blue-700 dark:text-blue-400 border-b border-blue-200 dark:border-blue-900 pb-1 mb-3 font-sans">
-              Patent Applications (5)
+              Patents (5)
             </h2>
             <div className="space-y-3 text-xs sm:text-sm">
               <div>
@@ -390,7 +391,7 @@ REFEREES
                   2. A Photoacoustic Imaging-Based Corrosion Detection System for Subsea Pipeline Networks (一种基于光声成像的海底管网腐蚀检测系统)
                 </p>
                 <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-0.5">
-                  Chinese Utility Model Patent Application No. 202522329784.9, filed Nov 03, 2025. Status: Under examination (Accepted).
+                  Chinese Utility Model Patent No. ZL 2025 2 2329784.9 (Application No. 202522329784.9, filed Nov 03, 2025). Grant Publication No. CN 224906662 U, Oct 27, 2026. Status: Granted.
                 </p>
               </div>
               <div>
