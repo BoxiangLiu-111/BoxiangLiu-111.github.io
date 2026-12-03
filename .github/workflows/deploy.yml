@@ -1,12 +1,7 @@
 name: Deploy Academic Homepage to GitHub Pages
 
 on:
-  # Deploy every update to the main branch
-  push:
-    branches:
-      - main
-
-  # Allows you to trigger this workflow manually from the GitHub Actions tab
+  # Publish only when the owner runs this workflow. Unpublishing remains effective after later commits.
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
