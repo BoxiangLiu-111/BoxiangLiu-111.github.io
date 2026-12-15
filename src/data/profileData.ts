@@ -189,12 +189,8 @@ export const PROFILE_DATA = {
   scholar: 'https://scholar.google.com/citations?user=CR3LshsAAAAJ&hl=en',
 
   bio: {
-    zh: `我是刘博翔，湖南科技大学自动化专业本科生。我的研究围绕复杂采集条件下的可靠感知展开：当图像采样不足、成像介质扰动或设备工况变化时，如何从有限的观测中恢复有用的结构与状态信息。
-
-围绕这一问题，我研究稀疏采样光声显微成像中的微血管结构保持、浑浊与波动水面下的水下对空图像复原，以及变速风电传动链的跨传感器振动分析。我尝试将成像机理、几何与信号先验融入数据驱动方法，并通过实验数据检验模型的表现。`,
-    en: `I am Boxiang Liu, an undergraduate student in Automation at Hunan University of Science and Technology. My research centers on reliable perception under difficult acquisition conditions: how to recover useful structure and condition information from limited observations when images are undersampled, the imaging medium is disturbed, or equipment operation changes.
-
-I study microvascular structure preservation in sparsely sampled photoacoustic microscopy, underwater-to-air image restoration through turbid and fluctuating water, and cross-sensor vibration analysis for variable-speed wind turbine drivetrains. Across these projects, I bring imaging physics, geometry, and signal priors into learning-based methods and evaluate them on experimental data.`
+    zh: `我是刘博翔，湖南科技大学（HNUST）自动化专业本科生，师从陈超洋教授与梁思奇博士，预计于2027年6月毕业。我的研究主要聚焦于计算成像与生物医学成像、物理引导逆问题学习，以及智能多传感器状态监测。我的第一作者论文 VascHAT 已被 *Knowledge-Based Systems* 接收；另一篇关于风电机组传动链状态监测的第一作者论文正在 *IEEE Transactions on Instrumentation and Measurement* 首轮返修中。此外，我以第二作者参与的论文已发表于 *Physica Scripta*，另有三篇第二作者合作手稿分别在 *《自动化学报》*、*Optics & Laser Technology* 和 *Neural Networks* 审稿中。`,
+    en: `I am Boxiang Liu, an undergraduate student in Automation at Hunan University of Science and Technology (HNUST), advised by Prof. Chaoyang Chen and Dr. Siqi Liang, and expected to graduate in June 2027. My research focuses on computational and biomedical imaging, physics-guided learning for inverse problems, and intelligent multisensor condition monitoring. My first-author VascHAT paper has been accepted by *Knowledge-Based Systems*. Another first-author paper on wind turbine drivetrain monitoring is undergoing its first round of revision at *IEEE Transactions on Instrumentation and Measurement*. I am also a second author of a paper published in *Physica Scripta* and three manuscripts under review at *Acta Automatica Sinica*, *Optics & Laser Technology*, and *Neural Networks*.`
   },
 
   researchInterests: [

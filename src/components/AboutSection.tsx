@@ -8,7 +8,6 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
   const bioText = PROFILE_DATA.bio[lang];
-  const bioParagraphs = bioText.split(/\n\s*\n/);
 
   // Helper to format *italic journal names* gracefully
   const renderBioWithItalics = (text: string) => {
@@ -35,11 +34,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
       </h2>
 
       <div className="bio-body text-[15px] sm:text-[16px] leading-[1.8] text-slate-700 dark:text-slate-300 font-sans space-y-4">
-        {bioParagraphs.map((paragraph, index) => (
-          <p key={index} className="text-justify font-sans leading-relaxed">
-            {renderBioWithItalics(paragraph)}
-          </p>
-        ))}
+        <p className="text-justify font-sans leading-relaxed">
+          {renderBioWithItalics(bioText)}
+        </p>
 
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
