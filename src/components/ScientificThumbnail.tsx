@@ -1,14 +1,16 @@
 import React from 'react';
 
 interface ThumbnailProps {
-  type: 'pam' | 'drivetrain' | 'throughwater' | 'endoscopy';
+  type: 'pam' | 'drivetrain' | 'throughwater' | 'dpr' | 'dtf' | 'endoscopy';
   title: string;
 }
 
 const thumbnailFiles: Record<ThumbnailProps['type'], string> = {
   pam: 'vaschat.webp',
-  drivetrain: 'cg-cotr.webp',
+  drivetrain: 'cg-cotr-revised.svg',
   throughwater: 'cfsrnet.webp',
+  dpr: 'dpr-net.svg',
+  dtf: 'dtf-net.svg',
   endoscopy: 'or-pae.webp',
 };
 

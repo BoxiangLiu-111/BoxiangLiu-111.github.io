@@ -11,7 +11,7 @@ export interface Publication {
     en: string;
     zh: string;
   };
-  statusType: 'under_review' | 'published';
+  statusType: 'under_review' | 'accepted' | 'published';
   authorRole: {
     en: string;
     zh: string;
@@ -29,7 +29,7 @@ export interface Publication {
     zh: string;
     metrics: string[];
   };
-  thumbnailType: 'pam' | 'drivetrain' | 'throughwater' | 'endoscopy';
+  thumbnailType: 'pam' | 'drivetrain' | 'throughwater' | 'dpr' | 'dtf' | 'endoscopy';
   bibtex: string;
 }
 
@@ -189,8 +189,8 @@ export const PROFILE_DATA = {
   scholar: 'https://scholar.google.com/citations?user=CR3LshsAAAAJ&hl=en',
 
   bio: {
-    zh: `我是刘博翔，湖南科技大学（HNUST）自动化专业本科生，师从陈超洋教授与梁思奇博士，预计于2027年6月毕业。我的研究主要聚焦于计算成像与生物医学成像、物理引导逆问题学习、以及智能多传感器状态监测。目前已在 *Physica Scripta* 期刊发表合作论文 1 篇，另有多篇学术手稿分别在 *Knowledge-Based Systems*、*IEEE Transactions on Instrumentation and Measurement* 及 *《自动化学报》* 在审。`,
-    en: `I am Boxiang Liu, an undergraduate student in Automation at Hunan University of Science and Technology (HNUST), advised by Prof. Chaoyang Chen and Dr. Siqi Liang, and expected to graduate in June 2027. My research focuses on computational and biomedical imaging, physics-guided learning for inverse problems, and intelligent multisensor condition monitoring. I have co-authored a journal article published in *Physica Scripta*, with additional manuscripts currently under review at *Knowledge-Based Systems*, *IEEE Transactions on Instrumentation and Measurement*, and *Acta Automatica Sinica*.`
+    zh: `我是刘博翔，湖南科技大学（HNUST）自动化专业本科生，师从陈超洋教授与梁思奇博士，预计于2027年6月毕业。我的研究主要聚焦于计算成像与生物医学成像、物理引导逆问题学习，以及智能多传感器状态监测。我的第一作者论文 VascHAT 已被 *Knowledge-Based Systems* 接收；另一篇关于风电机组传动链状态监测的第一作者论文正在 *IEEE Transactions on Instrumentation and Measurement* 首轮返修中。此外，我以第二作者参与的论文已发表于 *Physica Scripta*，另有三篇第二作者合作手稿分别在 *《自动化学报》*、*Optics & Laser Technology* 和 *Neural Networks* 审稿中。`,
+    en: `I am Boxiang Liu, an undergraduate student in Automation at Hunan University of Science and Technology (HNUST), advised by Prof. Chaoyang Chen and Dr. Siqi Liang, and expected to graduate in June 2027. My research focuses on computational and biomedical imaging, physics-guided learning for inverse problems, and intelligent multisensor condition monitoring. My first-author VascHAT paper has been accepted by *Knowledge-Based Systems*. Another first-author paper on wind turbine drivetrain monitoring is undergoing its first round of revision at *IEEE Transactions on Instrumentation and Measurement*. I am also a second author of a paper published in *Physica Scripta* and three manuscripts under review at *Acta Automatica Sinica*, *Optics & Laser Technology*, and *Neural Networks*.`
   },
 
   researchInterests: [
@@ -284,12 +284,12 @@ export const PROFILE_DATA = {
       },
       points: {
         zh: [
-          '提出血管拓扑感知的层次化注意力重建框架 VascHAT，结合多尺度 Hessian 血管测度与可微软盒维数监督，实现 2×/4× 稀疏采样下高保真血管拓扑与管径保持（第一作者，KBS 在审）。',
+          '提出血管拓扑感知的层次化注意力重建框架 VascHAT，结合多尺度 Hessian 血管测度与可微软盒维数监督，实现 2×/4× 稀疏采样下高保真血管拓扑与管径保持（第一作者，Knowledge-Based Systems 已接收）。',
           '针对光声内窥成像（PAE）离焦模糊退化问题，参与构建仿真与活体仿体实验平台，在碳丝与叶脉仿体上完成深度学习去模糊与超分辨率验证（第二作者，Physica Scripta 已发表）。',
           '作为骨干参与申报 2 项光声成像国家发明/实用新型专利，完成软硬件整合测试与技术文档编制。'
         ],
         en: [
-          'Proposed VascHAT, a vessel-topology-aware staged hierarchical framework with multiscale Hessian vesselness and differentiable soft box-counting losses, preserving vascular continuity and vessel widths under 2×/4× sparse sampling (First Author, under review at Knowledge-Based Systems).',
+          'Proposed VascHAT, a vessel-topology-aware staged hierarchical framework with multiscale Hessian vesselness and differentiable soft box-counting losses, preserving vascular continuity and vessel widths under 2×/4× sparse sampling (First Author, accepted by Knowledge-Based Systems).',
           'Participated in out-of-focus restoration for photoacoustic endoscopy (PAE), benchmarking CNNs against model-based deconvolution on phantoms and in vivo specimens (Second Author, published in Physica Scripta).',
           'Contributed to the patent documentation, system integration, and experimentation for 2 Chinese patent applications on PA imaging.'
         ]
@@ -321,10 +321,12 @@ export const PROFILE_DATA = {
       points: {
         zh: [
           '参与提出面向单幅透水 RGB 图像的反事实分阶段复原框架 CFRR，通过弱深度特权蒸馏实现无元数据依赖的高精度去眩光、水面波纹几何校正与辐射补偿（学生二作，《自动化学报》在审）。',
+          '作为第二作者参与 DPR-Net 与 DTF-Net 两项水下对空图像复原研究，分别针对浑浊水体的光度偏差和波动水面的几何畸变（分别在 Optics & Laser Technology 与 Neural Networks 在审）。',
           '研究跨水空介质光学感知与多传感器时空同步标定，提升近海复杂水下环境目标的成像对比度与特征可分辨性。'
         ],
         en: [
           'Co-developed CFRR, a counterfactual stage-wise restoration framework with privileged depth distillation for through-water aerial RGB imagery, eliminating runtime metadata dependence (Student 2nd Author, under review at Acta Automatica Sinica).',
+          'Co-authored DPR-Net and DTF-Net studies on underwater-to-air image restoration, addressing photometric errors in turbid water and geometric distortion from a fluctuating water surface (Second Author; under review at Optics & Laser Technology and Neural Networks, respectively).',
           'Investigated cross-medium optical perception and multisensor spatiotemporal synchronization to enhance underwater imaging contrast and feature resolvability.'
         ]
       }
@@ -354,11 +356,11 @@ export const PROFILE_DATA = {
       },
       points: {
         zh: [
-          '建立基于相干门控复数阶次传递残差 (CG-COTR) 的风电机组传动链监测表征，在 NREL GRC 变速变载基准上实现 0.925 AUROC 与高鲁棒性（第一作者，IEEE TIM 在审）。',
+          '建立基于相干门控复数阶次传递残差 (CG-COTR) 的风电机组传动链监测表征，在 Tecnalia 与 NREL GRC 的三种评估设置中取得 0.942 的平均记录级 AUROC（第一作者，IEEE TIM 首轮返修中）。',
           '探索宽变工况下多通道振动传感器的协同表征与阶次跟踪算法，攻关强工业背景噪声下的微弱冲击提取。'
         ],
         en: [
-          'Developed coherence-gated complex order-transfer residuals (CG-COTR) for variable-speed wind turbine drivetrains, achieving 0.925 AUROC on the NREL GRC benchmark with single-thread real-time feasibility (First Author, under review at IEEE TIM).',
+          'Developed coherence-gated complex order-transfer residuals (CG-COTR) for variable-speed wind turbine drivetrains, achieving a mean record-level AUROC of 0.942 across three Tecnalia and NREL GRC evaluation settings (First Author, first-round revision in progress at IEEE TIM).',
           'Explored multi-channel vibration sensor collaborative representations and order-tracking algorithms to extract faint fault transients under variable speeds and strong industrial background noise.'
         ]
       }
@@ -376,10 +378,10 @@ export const PROFILE_DATA = {
       venue: 'Knowledge-Based Systems (Elsevier)',
       year: 2026,
       status: {
-        en: 'Under Review',
-        zh: '在审 (Under Review)'
+        en: 'Accepted',
+        zh: '已接收'
       },
-      statusType: 'under_review',
+      statusType: 'accepted',
       authorRole: {
         en: 'First Author',
         zh: '第一作者'
@@ -387,13 +389,13 @@ export const PROFILE_DATA = {
       representative: true,
       codeUrl: 'https://github.com/BoxiangLiu-111/VascHAT',
       highlights: {
-        en: 'Combines Hybrid Attention Transformer with multiscale Hessian vesselness and differentiable soft box-counting losses. On 50 held-out mouse-ear PAM datasets, improves clDice by 7.95% and reduces vessel-width relative size error (RSE) to 7.82% under 2x subsampling.',
-        zh: '将混合注意力 Transformer 与多尺度 Hessian 血管测度及可微软盒维数损失相结合。在 50 组留出小鼠耳部光声显微测试集上，在 2× 稀疏采样下将中心线 Dice 提升 7.95%，并将管径相对尺寸误差降低至 7.82%。'
+        en: 'VascHAT combines hybrid attention with multiscale Hessian vesselness and differentiable soft box-counting objectives to reconstruct mouse-ear microvasculature from retrospectively sparse PAM scans. On 50 held-out images, 2× lateral subsampling yielded a centerline Dice of 0.8320 and a vessel-width relative size error of 7.82%.',
+        zh: 'VascHAT 结合混合注意力、多尺度 Hessian 血管测度与可微软盒维数损失，从回顾性稀疏采样的光声显微图像中重建小鼠耳部微血管。在 50 幅留出测试图像上，2× 横向稀疏采样时中心线 Dice 为 0.8320，管径相对尺寸误差为 7.82%。'
       },
       quickTakeaway: {
-        zh: '【痛点】光声显微 (PAM) 稀疏采样易导致微血管拓扑断裂与管径变形失真。\n【创新】提出融合多尺度 Hessian 血管测度与可微软盒维数 (Soft Box-Counting) 的混合注意力网络 VascHAT。\n【战绩】在 2×/4× 欠采样下中心线 Dice 提升 7.95%，微血管管径误差降至 7.82%，攻克保拓扑超分辨率重建。',
-        en: '【Challenge】Sparse PAM scans induce vessel disconnection & caliber distortion.\n【Innovation】Proposes VascHAT, integrating multiscale Hessian vesselness with differentiable soft box-counting loss.\n【Results】Improves clDice by 7.95% & slashes vessel-width error to 7.82% under 2×/4× subsampling.',
-        metrics: ['clDice +7.95%', 'RSE 7.82%', '2×/4× Subsampling']
+        zh: '【问题】稀疏光声显微采样易造成微血管分支断裂与管径偏差。\n【方法】混合注意力网络结合多尺度 Hessian 血管测度及可微软盒维数损失。\n【结果】50 幅留出测试图像上，2× 稀疏采样时中心线 Dice 为 0.8320，管径相对尺寸误差为 7.82%；研究同时评估了 4× 稀疏采样。',
+        en: '【Challenge】Sparse PAM sampling can break small vessel branches and distort vessel widths.\n【Method】Hybrid attention with multiscale Hessian vesselness and differentiable soft box-counting losses.\n【Result】On 50 held-out images at 2× subsampling, centerline Dice reached 0.8320 and vessel-width relative size error was 7.82%; 4× subsampling was also evaluated.',
+        metrics: ['2× clDice 0.8320', '2× RSE 7.82%', '50 Test Images']
       },
       thumbnailType: 'pam',
       bibtex: `@article{liu2026vaschat,
@@ -401,7 +403,7 @@ export const PROFILE_DATA = {
   author={Liu, Boxiang and Deng, Jie and Wang, Jiayi and Chen, Chaoyang and Chen, Sung-liang and Liang, Siqi},
   journal={Knowledge-Based Systems},
   year={2026},
-  note={Under Review}
+  note={Accepted for publication}
 }`
     },
     {
@@ -414,8 +416,8 @@ export const PROFILE_DATA = {
       venue: 'IEEE Transactions on Instrumentation and Measurement',
       year: 2026,
       status: {
-        en: 'Under Review',
-        zh: '在审 (Under Review)'
+        en: 'First-Round Revision',
+        zh: '首轮返修中'
       },
       statusType: 'under_review',
       authorRole: {
@@ -425,21 +427,20 @@ export const PROFILE_DATA = {
       representative: true,
       codeUrl: 'https://github.com/BoxiangLiu-111/CG-COTR',
       highlights: {
-        en: 'Defines coherence-gated complex order-transfer residuals (CG-COTR) indexed by sensor-pair, direction, and shaft-order. Achieved 0.925 AUROC on NREL Gearbox Reliability Collaborative benchmark with only 11.82 ms p95 single-thread CPU latency.',
-        zh: '提出了显式保留传感器对、预测方向与轴转速阶次特性的相干门控复数传递残差 (CG-COTR)。在 NREL GRC 真实基准上将记录级 AUROC 提升至 0.925，单核 CPU 处理耗时仅 11.82 ms。'
+        en: 'Introduces coherence-gated complex order-transfer residuals (CG-COTR), comparing directed sensor-pair vibration at shaft orders with healthy transfer relationships and retaining phase only when reliable. Across three evaluation settings on Tecnalia and NREL GRC data, equal-weight mean record-level AUROC rose from 0.863 for node-wise order power to 0.942.',
+        zh: '提出相干门控复数阶次传递残差（CG-COTR），以健康状态下的跨传感器传递关系为参照，仅在相干性与相位集中度可靠时使用相位信息。在 Tecnalia 与 NREL GRC 的三种评估设置中，平均记录级 AUROC 从单点阶次能量基线的 0.863 提升至 0.942。'
       },
       quickTakeaway: {
-        zh: '【痛点】变速变载风电传动链多测点阶次重叠严重，微弱故障冲击常被工况波动与强背景噪声掩盖。\n【创新】构建显式保留传感器对、预测方向与转轴阶次的相干门控复数传递残差 (CG-COTR)。\n【战绩】在权威 NREL GRC 齿轮箱基准上获得 0.925 AUROC，单核 CPU 延迟仅 11.82 ms，适合工业端侧实时部署。',
-        en: '【Challenge】Variable speeds trigger order overlapping and faint fault impacts masked by noise.\n【Innovation】Develops coherence-gated complex order-transfer residuals (CG-COTR) indexed across sensor pairs & shaft orders.\n【Results】0.925 AUROC on NREL GRC benchmark with ultra-low 11.82 ms single-thread CPU latency.',
-        metrics: ['AUROC 0.925', '11.82 ms Latency', 'NREL Benchmark']
+        zh: '【问题】变速工况下，单点阶次能量难以稳定表征传动链异常。\n【方法】以健康状态的跨传感器传递关系为参照，仅在相干性与相位集中度可靠时使用相位。\n【结果】在 Tecnalia 与 NREL GRC 的三种评估设置中，平均记录级 AUROC 为 0.942，单点阶次能量基线为 0.863。',
+        en: '【Challenge】Node-wise order power can be less reliable under variable-speed operation.\n【Method】Compare cross-sensor vibration with healthy transfer relationships, using phase only when reliable.\n【Result】Mean record-level AUROC across three Tecnalia and NREL GRC evaluation settings was 0.942 versus 0.863 for node-wise order power.',
+        metrics: ['Mean AUROC 0.942', 'Baseline 0.863', '3 Evaluation Settings']
       },
       thumbnailType: 'drivetrain',
-      bibtex: `@article{liu2026healthy,
+      bibtex: `@unpublished{liu2026healthy,
   title={Healthy State Referenced Transfer Residuals Between Sensors for Variable Speed Wind Turbine Drivetrain Monitoring},
   author={Liu, Boxiang and Wang, Jiayi and Deng, Jie and Chen, Chaoyang and Liang, Siqi},
-  journal={IEEE Transactions on Instrumentation and Measurement},
   year={2026},
-  note={Under Review}
+  note={Manuscript under first-round revision at IEEE Transactions on Instrumentation and Measurement}
 }`
     },
     {
@@ -478,6 +479,80 @@ export const PROFILE_DATA = {
   journal={Acta Automatica Sinica},
   year={2026},
   note={Under Review}
+}`
+    },
+    {
+      id: 'pub-dpr-net',
+      title: {
+        en: 'Decoupling reconstruction and photometric calibration for underwater-to-air image restoration in turbid water',
+        zh: '浑浊水体水下对空图像复原中的重建与光度校准解耦'
+      },
+      authors: ['Jiayi Wang', 'Boxiang Liu', 'Jie Deng', 'Yute Tang', 'Chaoyang Chen', 'Siqi Liang*'],
+      venue: 'Optics & Laser Technology',
+      year: 2026,
+      status: {
+        en: 'Under Review',
+        zh: '在审 (Under Review)'
+      },
+      statusType: 'under_review',
+      authorRole: {
+        en: 'Second Author',
+        zh: '第二作者'
+      },
+      representative: true,
+      codeUrl: 'https://github.com/BoxiangLiu-111/DPR-Net',
+      highlights: {
+        en: 'DPR-Net separates scene reconstruction from photometric calibration for underwater-to-air images captured in turbid water. A constrained monotonic luma curve refines the full-resolution restoration. On 240 indoor test pairs, it achieved 30.24 dB PSNR, 0.17 dB above the reconstruction backbone, and reduced CIEDE2000 color difference by 2.81%.',
+        zh: 'DPR-Net 将浑浊水体水下对空图像的场景重建与光度校准解耦，通过受约束的单调亮度曲线细化原分辨率重建结果。在 240 组室内配对测试图像上，PSNR 达到 30.24 dB，较重建骨干提高 0.17 dB，CIEDE2000 色差降低 2.81%。'
+      },
+      quickTakeaway: {
+        zh: '【问题】浑浊水体中的水下对空图像即使完成结构重建，仍可能残留亮度与色彩偏差。\n【方法】先训练并固定重建骨干，再用受约束的单调亮度映射进行光度校准。\n【结果】240 组室内配对测试图像上，PSNR 为 30.24 dB，较骨干提高 0.17 dB，色差降低 2.81%。',
+        en: '【Challenge】Turbid-water restoration can leave brightness and color errors after scene reconstruction.\n【Method】Freeze the reconstruction backbone, then calibrate the output using a constrained monotonic luma curve.\n【Result】On 240 indoor test pairs, PSNR reached 30.24 dB, 0.17 dB above the backbone, while color difference fell by 2.81%.',
+        metrics: ['PSNR 30.24 dB', '+0.17 dB vs Backbone', '240 Indoor Pairs']
+      },
+      thumbnailType: 'dpr',
+      bibtex: `@unpublished{wang2026decoupling,
+  title={Decoupling reconstruction and photometric calibration for underwater-to-air image restoration in turbid water},
+  author={Wang, Jiayi and Liu, Boxiang and Deng, Jie and Tang, Yute and Chen, Chaoyang and Liang, Siqi},
+  year={2026},
+  note={Manuscript under review at Optics & Laser Technology}
+}`
+    },
+    {
+      id: 'pub-dtf-net',
+      title: {
+        en: 'Restoration of underwater-to-air images distorted by a fluctuating water surface via a geometry-prior-guided adaptive fusion network',
+        zh: '基于几何先验引导自适应融合网络的波动水面畸变水下对空图像复原'
+      },
+      authors: ['Jie Deng', 'Boxiang Liu', 'Jiayi Wang', 'Yute Tang', 'Chaoyang Chen', 'Siqi Liang*'],
+      venue: 'Neural Networks',
+      year: 2026,
+      status: {
+        en: 'Under Review',
+        zh: '在审 (Under Review)'
+      },
+      statusType: 'under_review',
+      authorRole: {
+        en: 'Second Author',
+        zh: '第二作者'
+      },
+      representative: true,
+      codeUrl: 'https://github.com/JieDeng-173/DTF-Net',
+      highlights: {
+        en: 'DTF-Net restores underwater-to-air images distorted by a fluctuating water surface by adaptively fusing a diffeomorphic geometric template with temporal restoration. On 249 test target frames from two unseen scenes, it achieved 27.80 dB PSNR and 0.8918 SSIM.',
+        zh: 'DTF-Net 自适应融合微分同胚几何模板与时序复原结果，修复波动水面折射造成的水下对空图像畸变。在两个未见场景的 249 帧测试图像上，PSNR 达到 27.80 dB，SSIM 为 0.8918。'
+      },
+      quickTakeaway: {
+        zh: '【问题】波动水面引起的时变折射会造成水下对空图像局部形变、模糊和纹理错位。\n【方法】融合稳定的几何模板与时序复原结果，并用先验引导的门控和自适应混合优化局部细节。\n【结果】两个未见场景的 249 帧测试图像上取得 27.80 dB PSNR 和 0.8918 SSIM。',
+        en: '【Challenge】Fluctuating water-surface refraction causes local warping, blur, and texture misalignment.\n【Method】Adaptively fuse a stable geometric template with temporal restoration using prior-guided gating.\n【Result】Across 249 test frames from two unseen scenes, DTF-Net achieved 27.80 dB PSNR and 0.8918 SSIM.',
+        metrics: ['PSNR 27.80 dB', 'SSIM 0.8918', '249 Test Frames']
+      },
+      thumbnailType: 'dtf',
+      bibtex: `@unpublished{deng2026geometry,
+  title={Restoration of underwater-to-air images distorted by a fluctuating water surface via a geometry-prior-guided adaptive fusion network},
+  author={Deng, Jie and Liu, Boxiang and Wang, Jiayi and Tang, Yute and Chen, Chaoyang and Liang, Siqi},
+  year={2026},
+  note={Manuscript under review at Neural Networks}
 }`
     },
     {

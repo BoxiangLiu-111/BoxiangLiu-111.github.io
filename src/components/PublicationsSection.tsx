@@ -19,6 +19,8 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
     'pub-vaschat': false,
     'pub-cgcotr': false,
     'pub-cfrr': false,
+    'pub-dpr-net': false,
+    'pub-dtf-net': false,
     'pub-pae-focus': false
   });
 
@@ -189,7 +191,7 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
                     <span className="text-slate-400">•</span>
                     <span
                       className={`px-2 py-0.5 rounded text-[11px] font-semibold font-mono ${
-                        pub.statusType === 'published'
+                        pub.statusType === 'published' || pub.statusType === 'accepted'
                           ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
                           : 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
                       }`}

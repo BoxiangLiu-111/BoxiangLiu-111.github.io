@@ -39,12 +39,12 @@ PUBLICATIONS
 -----------------------------------------------------
 1. VascHAT: A Vascular-Structure-Aware Hybrid Attention Framework for Sparsely Sampled Photoacoustic Microscopy Reconstruction
    Authors: Boxiang Liu, Jie Deng, Jiayi Wang, Chaoyang Chen, Sung-liang Chen, and Siqi Liang*
-   Venue: Knowledge-Based Systems | Status: Under Review (First Author)
+   Venue: Knowledge-Based Systems | Status: Accepted (First Author)
    Code: https://github.com/BoxiangLiu-111/VascHAT
 
 2. Healthy State Referenced Transfer Residuals Between Sensors for Variable Speed Wind Turbine Drivetrain Monitoring
    Authors: Boxiang Liu, Jiayi Wang, Jie Deng, Chaoyang Chen, and Siqi Liang*
-   Venue: IEEE Transactions on Instrumentation and Measurement | Status: Under Review (First Author)
+   Venue: IEEE Transactions on Instrumentation and Measurement | Status: First-Round Revision (First Author)
    Code: https://github.com/BoxiangLiu-111/CG-COTR
 
 3. Counterfactual Stage Supervision and Privileged Depth Distillation for Single RGB Through-Water Image Restoration
@@ -52,7 +52,17 @@ PUBLICATIONS
    Venue: Acta Automatica Sinica (自动化学报) | Status: Under Review (Student Second Author; Supervisor First Author)
    Code: https://github.com/BoxiangLiu-111/CFRR
 
-4. Restoration of Out-of-Focus Region for Photoacoustic Endoscopic Imaging Enabled by Convolutional Neural Networks
+4. Decoupling reconstruction and photometric calibration for underwater-to-air image restoration in turbid water
+   Authors: Jiayi Wang, Boxiang Liu, Jie Deng, Yute Tang, Chaoyang Chen, and Siqi Liang*
+   Venue: Optics & Laser Technology | Status: Under Review (Second Author)
+   Code: https://github.com/BoxiangLiu-111/DPR-Net
+
+5. Restoration of underwater-to-air images distorted by a fluctuating water surface via a geometry-prior-guided adaptive fusion network
+   Authors: Jie Deng, Boxiang Liu, Jiayi Wang, Yute Tang, Chaoyang Chen, and Siqi Liang*
+   Venue: Neural Networks | Status: Under Review (Second Author)
+   Code: https://github.com/JieDeng-173/DTF-Net
+
+6. Restoration of Out-of-Focus Region for Photoacoustic Endoscopic Imaging Enabled by Convolutional Neural Networks
    Authors: Siqi Liang*, Boxiang Liu, Chaoyang Chen, Mingyang Lv, Yue Hu, Qingshan Liu, Sung-Liang Chen*, Myeongsu Seong*
    Venue: Physica Scripta, Vol. 101, No. 2, 216005, 2026. Published. (Second Author)
    DOI: 10.1088/1402-4896/ae6ad2
@@ -250,7 +260,7 @@ REFEREES
                   <strong className="underline text-slate-900 dark:text-white">Boxiang Liu</strong>, Jie Deng, Jiayi Wang, Chaoyang Chen, Sung-liang Chen, and Siqi Liang*
                 </p>
                 <p className="text-xs text-blue-600 dark:text-blue-400 font-sans mt-0.5">
-                  <em>Knowledge-Based Systems</em> | Under Review | <strong>First Author</strong> | GitHub: BoxiangLiu-111/VascHAT
+                  <em>Knowledge-Based Systems</em> | Accepted | <strong>First Author</strong> | GitHub: BoxiangLiu-111/VascHAT
                 </p>
               </div>
 
@@ -262,7 +272,7 @@ REFEREES
                   <strong className="underline text-slate-900 dark:text-white">Boxiang Liu</strong>, Jiayi Wang, Jie Deng, Chaoyang Chen, and Siqi Liang*
                 </p>
                 <p className="text-xs text-blue-600 dark:text-blue-400 font-sans mt-0.5">
-                  <em>IEEE Transactions on Instrumentation and Measurement</em> | Under Review | <strong>First Author</strong> | GitHub: BoxiangLiu-111/CG-COTR
+                  <em>IEEE Transactions on Instrumentation and Measurement</em> | First-Round Revision | <strong>First Author</strong> | GitHub: BoxiangLiu-111/CG-COTR
                 </p>
               </div>
 
@@ -275,6 +285,30 @@ REFEREES
                 </p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 font-sans mt-0.5">
                   <em>Acta Automatica Sinica (自动化学报)</em> | Under Review | <strong>Student Second Author; Supervisor First Author</strong> | GitHub: BoxiangLiu-111/CFRR
+                </p>
+              </div>
+
+              <div className="border-l-2 border-emerald-500 pl-3 py-0.5">
+                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                  Decoupling reconstruction and photometric calibration for underwater-to-air image restoration in turbid water
+                </p>
+                <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
+                  Jiayi Wang, <strong className="underline text-slate-900 dark:text-white">Boxiang Liu</strong>, Jie Deng, Yute Tang, Chaoyang Chen, Siqi Liang*
+                </p>
+                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-sans mt-0.5">
+                  <em>Optics &amp; Laser Technology</em> | Under Review | <strong>Second Author</strong> | GitHub: BoxiangLiu-111/DPR-Net
+                </p>
+              </div>
+
+              <div className="border-l-2 border-emerald-500 pl-3 py-0.5">
+                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                  Restoration of underwater-to-air images distorted by a fluctuating water surface via a geometry-prior-guided adaptive fusion network
+                </p>
+                <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
+                  Jie Deng, <strong className="underline text-slate-900 dark:text-white">Boxiang Liu</strong>, Jiayi Wang, Yute Tang, Chaoyang Chen, Siqi Liang*
+                </p>
+                <p className="text-xs text-emerald-600 dark:text-emerald-400 font-sans mt-0.5">
+                  <em>Neural Networks</em> | Under Review | <strong>Second Author</strong> | GitHub: JieDeng-173/DTF-Net
                 </p>
               </div>
 
