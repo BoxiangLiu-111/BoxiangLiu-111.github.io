@@ -57,7 +57,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
             </span>
             <span className="flex items-center space-x-1.5">
               <strong className="text-slate-800 dark:text-slate-200">{lang === 'zh' ? '科研导师：' : 'Research Advisor: '}</strong>
-              <span className="text-blue-600 dark:text-blue-400 font-medium">梁思奇 博士 (Dr. Siqi Liang)</span>
+              <span className="text-blue-600 dark:text-blue-400 font-medium">梁思奇 副教授 (Assoc. Prof. Siqi Liang)</span>
             </span>
           </div>
         </div>
