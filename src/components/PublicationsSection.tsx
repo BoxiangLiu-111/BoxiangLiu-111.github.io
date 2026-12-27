@@ -35,11 +35,12 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
     const titleMatch = pub.title.en.toLowerCase().includes(q) || pub.title.zh.toLowerCase().includes(q);
     const authorMatch = pub.authors.some((a) => a.toLowerCase().includes(q));
     const venueMatch = pub.venue.toLowerCase().includes(q);
+    const doiMatch = pub.doi?.toLowerCase().includes(q) || pub.paperUrl?.toLowerCase().includes(q);
     const highlightMatch = pub.highlights.en.toLowerCase().includes(q) || pub.highlights.zh.toLowerCase().includes(q);
     const takeawayMatch = pub.quickTakeaway
       ? pub.quickTakeaway.zh.toLowerCase().includes(q) || pub.quickTakeaway.en.toLowerCase().includes(q)
       : false;
-    return titleMatch || authorMatch || venueMatch || highlightMatch || takeawayMatch;
+    return titleMatch || authorMatch || venueMatch || doiMatch || highlightMatch || takeawayMatch;
   });
 
   const formatAuthors = (authors: string[]) => {
@@ -157,6 +158,7 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
       <div className="pub-list space-y-6">
         {filteredPublications.map((pub) => {
           const isExpanded = expandedDesc[pub.id] ?? false;
+          const hasCitation = Boolean(pub.volume && pub.articleNumber);
 
           return (
             <article
@@ -185,10 +187,17 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
 
                   {/* Venue and Publication status */}
                   <div className="publish mt-1.5 flex flex-wrap items-center gap-2 text-xs">
-                    <span className="place font-bold italic text-[#9b3022] dark:text-[#f87171] font-sans tracking-normal">
-                      {pub.venue}
+                    <span className={hasCitation ? 'basis-full' : undefined}>
+                      <span className="place font-bold italic text-[#9b3022] dark:text-[#f87171] font-sans tracking-normal">
+                        {pub.venue}
+                      </span>
+                      {hasCitation && (
+                        <span className="whitespace-nowrap text-slate-600 dark:text-slate-300">
+                          {' '}{pub.volume} ({pub.year}) {pub.articleNumber}
+                        </span>
+                      )}
                     </span>
-                    <span className="text-slate-400">•</span>
+                    {!hasCitation && <span className="text-slate-400">•</span>}
                     <span
                       className={`px-2 py-0.5 rounded text-[11px] font-semibold font-mono ${
                         pub.statusType === 'published' || pub.statusType === 'accepted'
@@ -201,7 +210,17 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
                     <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                       {pub.authorRole[lang]}
                     </span>
-                    {pub.year && (
+                    {hasCitation && pub.doi && pub.paperUrl && (
+                      <a
+                        href={pub.paperUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="break-all text-[11px] text-[#0077b5] dark:text-blue-400 hover:underline"
+                      >
+                        DOI {pub.doi}
+                      </a>
+                    )}
+                    {!hasCitation && pub.year && (
                       <span className="text-xs font-mono text-slate-400">
                         {pub.year}
                       </span>

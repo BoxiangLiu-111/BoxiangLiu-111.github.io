@@ -7,6 +7,8 @@ export interface Publication {
   authors: string[];
   venue: string;
   year: number;
+  volume?: number;
+  articleNumber?: string;
   status: {
     en: string;
     zh: string;
@@ -161,6 +163,19 @@ export interface TalkPoster {
   tags: string[];
 }
 
+export const VASCHAT_CITATION = {
+  title: 'VascHAT: A vascular-structure-aware hybrid attention framework for sparsely sampled photoacoustic microscopy reconstruction',
+  journal: 'Knowledge-Based Systems',
+  volume: 358,
+  year: 2027,
+  articleNumber: '117545',
+  doi: '10.1016/j.knosys.2026.117545',
+  status: {
+    en: 'Published online · 26 Dec 2026',
+    zh: '已在线发表 · 2026年12月26日'
+  }
+};
+
 export const PROFILE_DATA = {
   name: {
     zh: '刘博翔',
@@ -284,12 +299,12 @@ export const PROFILE_DATA = {
       },
       points: {
         zh: [
-          '提出血管拓扑感知的层次化注意力重建框架 VascHAT，结合多尺度 Hessian 血管测度与可微软盒维数监督，实现 2×/4× 稀疏采样下高保真血管拓扑与管径保持（第一作者，Knowledge-Based Systems 已接收）。',
+          '提出血管结构感知混合注意力框架 VascHAT，改善稀疏采样光声显微图像重建中的血管连续性和管径测量精度（第一作者，已在线发表于 Knowledge-Based Systems）。',
           '针对光声内窥成像（PAE）离焦模糊退化问题，参与构建仿真与活体仿体实验平台，在碳丝与叶脉仿体上完成深度学习去模糊与超分辨率验证（第二作者，Physica Scripta 已发表）。',
           '作为骨干参与申报 2 项光声成像国家发明/实用新型专利，完成软硬件整合测试与技术文档编制。'
         ],
         en: [
-          'Proposed VascHAT, a vessel-topology-aware staged hierarchical framework with multiscale Hessian vesselness and differentiable soft box-counting losses, preserving vascular continuity and vessel widths under 2×/4× sparse sampling (First Author, accepted by Knowledge-Based Systems).',
+          'Developed VascHAT, a hybrid attention framework that improves vessel continuity and vessel-width accuracy in reconstructions from sparsely sampled photoacoustic microscopy data (first author, published online in Knowledge-Based Systems).',
           'Participated in out-of-focus restoration for photoacoustic endoscopy (PAE), benchmarking CNNs against model-based deconvolution on phantoms and in vivo specimens (Second Author, published in Physica Scripta).',
           'Contributed to the patent documentation, system integration, and experimentation for 2 Chinese patent applications on PA imaging.'
         ]
@@ -371,39 +386,43 @@ export const PROFILE_DATA = {
     {
       id: 'pub-vaschat',
       title: {
-        en: 'VascHAT: A Vascular-Structure-Aware Hybrid Attention Framework for Sparsely Sampled Photoacoustic Microscopy Reconstruction',
+        en: VASCHAT_CITATION.title,
         zh: 'VascHAT：面向稀疏采样光声显微成像重建的血管结构感知混合注意力框架'
       },
-      authors: ['Boxiang Liu', 'Jie Deng', 'Jiayi Wang', 'Chaoyang Chen', 'Sung-liang Chen', 'Siqi Liang*'],
-      venue: 'Knowledge-Based Systems (Elsevier)',
-      year: 2026,
-      status: {
-        en: 'Accepted',
-        zh: '已接收'
-      },
-      statusType: 'accepted',
+      authors: ['Boxiang Liu', 'Jie Deng', 'Jiayi Wang', 'Chaoyang Chen', 'Sung-Liang Chen', 'Siqi Liang*'],
+      venue: VASCHAT_CITATION.journal,
+      year: VASCHAT_CITATION.year,
+      volume: VASCHAT_CITATION.volume,
+      articleNumber: VASCHAT_CITATION.articleNumber,
+      status: VASCHAT_CITATION.status,
+      statusType: 'published',
       authorRole: {
         en: 'First Author',
         zh: '第一作者'
       },
       representative: true,
+      doi: VASCHAT_CITATION.doi,
+      paperUrl: `https://doi.org/${VASCHAT_CITATION.doi}`,
       codeUrl: 'https://github.com/BoxiangLiu-111/VascHAT',
       highlights: {
-        en: 'VascHAT combines hybrid attention with multiscale Hessian vesselness and differentiable soft box-counting objectives to reconstruct mouse-ear microvasculature from retrospectively sparse PAM scans. On 50 held-out images, 2× lateral subsampling yielded a centerline Dice of 0.8320 and a vessel-width relative size error of 7.82%.',
-        zh: 'VascHAT 结合混合注意力、多尺度 Hessian 血管测度与可微软盒维数损失，从回顾性稀疏采样的光声显微图像中重建小鼠耳部微血管。在 50 幅留出测试图像上，2× 横向稀疏采样时中心线 Dice 为 0.8320，管径相对尺寸误差为 7.82%。'
+        en: 'VascHAT combines an L1 reconstruction loss with multiscale Hessian vesselness and differentiable soft box-counting losses. On 50 held-out mouse-ear images, centerline Dice reached 0.8320 at 2× subsampling and 0.6935 at 4×. Across 40 matched vessel profiles from five of those images, the corresponding relative errors in vessel width were 7.8234% and 12.9284%.',
+        zh: 'VascHAT 在 L1 重建损失的基础上，引入多尺度 Hessian 血管测度损失和可微的软盒计数损失。在 50 幅小鼠耳部测试图像上，2× 和 4× 稀疏采样下的中心线 Dice 分别为 0.8320 和 0.6935。在其中 5 幅图像的 40 条配对血管剖面上，管径相对误差分别为 7.8234% 和 12.9284%。'
       },
       quickTakeaway: {
-        zh: '【问题】稀疏光声显微采样易造成微血管分支断裂与管径偏差。\n【方法】混合注意力网络结合多尺度 Hessian 血管测度及可微软盒维数损失。\n【结果】50 幅留出测试图像上，2× 稀疏采样时中心线 Dice 为 0.8320，管径相对尺寸误差为 7.82%；研究同时评估了 4× 稀疏采样。',
-        en: '【Challenge】Sparse PAM sampling can break small vessel branches and distort vessel widths.\n【Method】Hybrid attention with multiscale Hessian vesselness and differentiable soft box-counting losses.\n【Result】On 50 held-out images at 2× subsampling, centerline Dice reached 0.8320 and vessel-width relative size error was 7.82%; 4× subsampling was also evaluated.',
-        metrics: ['2× clDice 0.8320', '2× RSE 7.82%', '50 Test Images']
+        zh: '【问题】光声显微成像中，稀疏采样易造成微血管分支断裂和管径偏差。\n【方法】VascHAT 将混合注意力与血管结构约束相结合，从回顾性降采样数据中重建微血管。\n【结果】保留约 1/4 的采样点时，相比 SwinIR，中心线 Dice 提升 7.95%，管径相对误差降低 15.55%。',
+        en: '【Challenge】Sparse sampling in photoacoustic microscopy can break small vessel branches and distort vessel widths.\n【Method】VascHAT combines hybrid attention with vascular structure constraints to reconstruct microvessels from retrospectively subsampled scans.\n【Result】With about one quarter of the scan positions retained, VascHAT improved centerline Dice by 7.95% and reduced relative vessel-width error by 15.55% compared with SwinIR.',
+        metrics: ['2× clDice 0.8320', '4× clDice 0.6935']
       },
       thumbnailType: 'pam',
-      bibtex: `@article{liu2026vaschat,
-  title={VascHAT: A Vascular-Structure-Aware Hybrid Attention Framework for Sparsely Sampled Photoacoustic Microscopy Reconstruction},
-  author={Liu, Boxiang and Deng, Jie and Wang, Jiayi and Chen, Chaoyang and Chen, Sung-liang and Liang, Siqi},
-  journal={Knowledge-Based Systems},
-  year={2026},
-  note={Accepted for publication}
+      bibtex: `@article{liu2027vaschat,
+  title={{${VASCHAT_CITATION.title}}},
+  author={Liu, Boxiang and Deng, Jie and Wang, Jiayi and Chen, Chaoyang and Chen, Sung-Liang and Liang, Siqi},
+  journal={${VASCHAT_CITATION.journal}},
+  volume={${VASCHAT_CITATION.volume}},
+  pages={${VASCHAT_CITATION.articleNumber}},
+  year={${VASCHAT_CITATION.year}},
+  publisher={Elsevier},
+  doi={${VASCHAT_CITATION.doi}}
 }`
     },
     {

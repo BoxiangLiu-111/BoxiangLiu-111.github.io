@@ -1,6 +1,6 @@
 import React from 'react';
 import { X, Printer, Download, Mail, MapPin, Globe, Award, BookOpen, FileText, Code2, Briefcase } from 'lucide-react';
-import { PROFILE_DATA } from '../data/profileData';
+import { VASCHAT_CITATION as vaschat } from '../data/profileData';
 
 interface CVModalProps {
   isOpen: boolean;
@@ -37,9 +37,10 @@ RESEARCH INTERESTS
 
 PUBLICATIONS
 -----------------------------------------------------
-1. VascHAT: A Vascular-Structure-Aware Hybrid Attention Framework for Sparsely Sampled Photoacoustic Microscopy Reconstruction
-   Authors: Boxiang Liu, Jie Deng, Jiayi Wang, Chaoyang Chen, Sung-liang Chen, and Siqi Liang*
-   Venue: Knowledge-Based Systems | Status: Accepted (First Author)
+1. ${vaschat.title}
+   Authors: Boxiang Liu, Jie Deng, Jiayi Wang, Chaoyang Chen, Sung-Liang Chen, and Siqi Liang*
+   Venue: ${vaschat.journal}, Vol. ${vaschat.volume}, Art. ${vaschat.articleNumber}, ${vaschat.year} | ${vaschat.status.en} (First Author)
+   DOI: https://doi.org/${vaschat.doi}
    Code: https://github.com/BoxiangLiu-111/VascHAT
 
 2. Healthy State Referenced Transfer Residuals Between Sensors for Variable Speed Wind Turbine Drivetrain Monitoring
@@ -254,13 +255,14 @@ REFEREES
             <div className="space-y-4 text-xs sm:text-sm">
               <div className="border-l-2 border-blue-500 pl-3 py-0.5">
                 <p className="font-semibold text-slate-900 dark:text-slate-100">
-                  VascHAT: A Vascular-Structure-Aware Hybrid Attention Framework for Sparsely Sampled Photoacoustic Microscopy Reconstruction
+                  {vaschat.title}
                 </p>
                 <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
-                  <strong className="underline text-slate-900 dark:text-white">Boxiang Liu</strong>, Jie Deng, Jiayi Wang, Chaoyang Chen, Sung-liang Chen, and Siqi Liang*
+                  <strong className="underline text-slate-900 dark:text-white">Boxiang Liu</strong>, Jie Deng, Jiayi Wang, Chaoyang Chen, Sung-Liang Chen, and Siqi Liang*
                 </p>
                 <p className="text-xs text-blue-600 dark:text-blue-400 font-sans mt-0.5">
-                  <em>Knowledge-Based Systems</em> | Accepted | <strong>First Author</strong> | GitHub: BoxiangLiu-111/VascHAT
+                  <em>{vaschat.journal}</em>, Vol. {vaschat.volume}, Art. {vaschat.articleNumber}, {vaschat.year} | {vaschat.status.en} | <strong>First Author</strong>
+                  {' | '}<a href={`https://doi.org/${vaschat.doi}`}>DOI: {vaschat.doi}</a> | GitHub: BoxiangLiu-111/VascHAT
                 </p>
               </div>
 
